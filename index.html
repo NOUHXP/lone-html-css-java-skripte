@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev Academy AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom Styles for Code Blocks & Animations */
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .code-block { background-color: #1e293b; color: #38bdf8; padding: 1rem; border-radius: 0.5rem; font-family: monospace; overflow-x: auto; margin: 1rem 0; border: 1px solid #334155; }
+        .lesson-content h2 { font-size: 1.5rem; font-weight: bold; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #60a5fa; }
+        .lesson-content h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; color: #93c5fd; }
+        .lesson-content p { margin-bottom: 1rem; line-height: 1.6; color: #cbd5e1; }
+        .lesson-content ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; color: #cbd5e1; }
+        .lesson-content li { margin-bottom: 0.25rem; }
+        .lesson-content code { background-color: #1e293b; color: #fb7185; padding: 0.1rem 0.3rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.9em; }
+        
+        .tab-active { background-color: #2563eb; color: white; border-color: #2563eb; }
+        .tab-inactive { background-color: #1e293b; color: #94a3b8; border-color: #334155; hover:background-color: #334155; }
+
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Custom Textarea for Code Challenge */
+        .code-editor { background-color: #020617; color: #a5b4fc; font-family: monospace; border: 1px solid #334155; }
+        .code-editor:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="navigate('home')">
+                    <i class="fa-solid fa-laptop-code text-blue-500 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-white">WebDev AI</span>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-400 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                <!-- Desktop Nav -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="navigate('learn')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition">Learn</button>
+                        <button onclick="navigate('quiz')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition">AI Quiz</button>
+                        <button onclick="navigate('challenge')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition text-blue-400 border border-blue-500/30">Code Challenge</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-b border-slate-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigate('learn')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-700">Learn</button>
+                <button onclick="navigate('quiz')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-700">AI Quiz</button>
+                <button onclick="navigate('challenge')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-blue-400 hover:bg-slate-700">Code Challenge</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="flex-grow w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 fade-in">
+        <!-- Content gets injected here by JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-6 mt-auto">
+        <div class="text-center text-slate-500 text-sm">
+            <p>&copy; 2026 WebDev Academy AI. Built for learning.</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // DATA: LESSONS (HTML, CSS, JS - 3 Pages Each)
+        // ==========================================
+        const lessons = {
+            html: [
+                {
+                    title: "HTML Session 1: The Basics",
+                    content: `
+                        <h2>The Skeleton of a Webpage</h2>
+                        <p>Welcome to HTML (HyperText Markup Language). It's the structure of the web!</p>
+                        <ul>
+                            <li><code>&lt;!DOCTYPE html&gt;</code>: Tells the browser this is an HTML5 document.</li>
+                            <li><code>&lt;html&gt;</code>: The root tag of the page.</li>
+                            <li><code>&lt;head&gt;</code>: Contains meta-information (like the title, character set).</li>
+                            <li><code>&lt;title&gt;</code>: The text shown in the browser tab.</li>
+                            <li><code>&lt;body&gt;</code>: Everything visible on the page goes here.</li>
+                            <li><code>&lt;meta charset="utf-8"&gt;</code>: Ensures the page can display all text characters correctly.</li>
+                            <li><code>&lt;!-- comments --&gt;</code>: Notes in the code that the browser ignores.</li>
+                        </ul>
+                        <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- This is a comment --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+                        <h2>Text Formatting & Structure</h2>
+                        <ul>
+                            <li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>: Headings. h1 is the largest, h6 is the smallest.</li>
+                            <li><code>&lt;p&gt;</code>: Paragraphs.</li>
+                            <li><code>&lt;b&gt;</code>: Bold text.</li>
+                            <li><code>&lt;br&gt;</code>: Break line (forces a new line).</li>
+                            <li><code>&lt;hr&gt;</code>: Horizontal rule (draws a line across the screen).</li>
+                        </ul>
+                        <h2>Grouping & Containers</h2>
+                        <ul>
+                            <li><strong>Parent vs Child:</strong> Tags inside other tags are children. The outer tag is the parent.</li>
+                            <li><code>&lt;div&gt;</code>: A block-level container used to group elements together.</li>
+                            <li><code>&lt;span&gt;</code>: An inline container for text or small elements.</li>
+                            <li><strong>Block vs Inline:</strong> Block tags (like div, p, h1) take up the full width and start on a new line. Inline tags (like span, b) only take up as much space as they need.</li>
+                            <li><code>&lt;center&gt;</code>: <strong>Deprecated!</strong> Do not use this anymore. We use CSS to center things now.</li>
+                        </ul>
+                        <h2>Lists & Inputs</h2>
+                        <ul>
+                            <li><code>&lt;ul&gt;</code>: Unordered list (bullet points).</li>
+                            <li><code>&lt;ol&gt;</code>: Ordered list (numbered).</li>
+                            <li><code>&lt;li&gt;</code>: List item (used inside ul and ol).</li>
+                            <li><code>&lt;input type="text"&gt;</code>: A box for user text. Other types include "password", "email", etc.</li>
+                            <li><code>&lt;label&gt;</code>: A text label for an input field to improve accessibility.</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "HTML Session 2: Tables, Media & Semantics",
+                    content: `
+                        <h2>Semantic vs Non-Semantic Elements</h2>
+                        <p><strong>Non-semantic</strong> elements (like <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>) don't tell us anything about their content. <strong>Semantic</strong> elements clearly describe their meaning to both the browser and the developer.</p>
+                        <ul>
+                            <li><code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code> (navbar), <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>.</li>
+                        </ul>
+
+                        <h2>Tables</h2>
+                        <p>Used for tabular data (rows and columns).</p>
+                        <ul>
+                            <li><code>&lt;table&gt;</code>: The main wrapper.</li>
+                            <li><code>&lt;tr&gt;</code>: Table Row.</li>
+                            <li><code>&lt;th&gt;</code>: Table Header (bold text, centered by default).</li>
+                            <li><code>&lt;td&gt;</code>: Table Data (a standard cell).</li>
+                            <li><strong>Attributes:</strong> <code>colspan="2"</code> (spans across 2 columns), <code>rowspan="2"</code> (spans across 2 rows).</li>
+                            <li><em>Old Attributes (Now done in CSS):</em> <code>cellspacing</code>, <code>cellpadding</code>, <code>border</code>.</li>
+                            <li><code>&lt;colgroup&gt;</code> and <code>&lt;col span="2"&gt;</code>: Used to apply styles to entire columns.</li>
+                        </ul>
+
+                        <h2>Links, Images & Buttons</h2>
+                        <ul>
+                            <li><code>&lt;a href="url"&gt;</code>: Creates a hyperlink. <code>target="_blank"</code> opens in a new tab, <code>target="_self"</code> is default (same tab).</li>
+                            <li><code>&lt;img src="image.jpg" alt="Description"&gt;</code>: Displays an image. The <code>alt</code> attribute shows text if the image fails to load.</li>
+                            <li><code>&lt;button disabled&gt;</code>: Creates a clickable button. The <code>disabled</code> attribute makes it unclickable.</li>
+                        </ul>
+
+                        <h2>Entities & Classes</h2>
+                        <ul>
+                            <li><strong>Entities:</strong> Special characters. E.g., <code>&amp;lt;</code> creates &lt;, <code>&amp;gt;</code> creates &gt;, <code>&amp;amp;</code> creates &amp;.</li>
+                            <li><strong>class attribute:</strong> Added to tags (e.g., <code>&lt;div class="container"&gt;</code>) to target them with CSS or JS later. Multiple elements can have the same class.</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "HTML Session 3: Advanced Additions (Added)",
+                    content: `
+                        <h2>Forms & Data Submission</h2>
+                        <p>Forms wrap inputs so data can be sent to a server.</p>
+                        <ul>
+                            <li><code>&lt;form action="/submit" method="POST"&gt;</code>: The wrapper. Action is where data goes, Method is how it's sent.</li>
+                            <li><code>&lt;textarea&gt;</code>: A multi-line text input.</li>
+                            <li><code>&lt;select&gt;</code> & <code>&lt;option&gt;</code>: Dropdown menus.</li>
+                        </ul>
+                        <div class="code-block">
+&lt;form&gt;
+    &lt;label&gt;Choose Car:&lt;/label&gt;
+    &lt;select&gt;
+        &lt;option value="volvo"&gt;Volvo&lt;/option&gt;
+        &lt;option value="fiat"&gt;Fiat&lt;/option&gt;
+    &lt;/select&gt;
+&lt;/form&gt;</div>
+
+                        <h2>Multimedia & iFrames</h2>
+                        <ul>
+                            <li><code>&lt;audio controls&gt;</code>: Embeds sound.</li>
+                            <li><code>&lt;video controls width="500"&gt;</code>: Embeds video.</li>
+                            <li><code>&lt;iframe src="https://example.com"&gt;</code>: Embeds another webpage inside your page.</li>
+                        </ul>
+
+                        <h2>Head Metadata</h2>
+                        <p>More things you can put in the <code>&lt;head&gt;</code>:</p>
+                        <ul>
+                            <li><code>&lt;meta name="viewport" content="width=device-width"&gt;</code>: <strong>Crucial</strong> for making websites responsive on mobile phones.</li>
+                            <li><code>&lt;link rel="stylesheet" href="style.css"&gt;</code>: Links an external CSS file.</li>
+                            <li><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>: Links an external JavaScript file.</li>
+                        </ul>
+                    `
+                }
+            ],
+            css: [
+                {
+                    title: "CSS Page 1: Selectors & Colors",
+                    content: `
+                        <h2>What is CSS?</h2>
+                        <p>Cascading Style Sheets (CSS) make HTML look beautiful.</p>
+                        <h2>Selectors</h2>
+                        <ul>
+                            <li><strong>Element:</strong> <code>p { color: red; }</code> (Selects all paragraphs)</li>
+                            <li><strong>Class:</strong> <code>.btn { font-weight: bold; }</code> (Selects elements with class="btn")</li>
+                            <li><strong>ID:</strong> <code>#header { background: black; }</code> (Selects the single element with id="header")</li>
+                        </ul>
+                        <h2>Colors & Borders</h2>
+                        <p>Remember table borders from HTML? In CSS, we do it better:</p>
+                        <ul>
+                            <li><code>border: 2px solid red;</code></li>
+                            <li><code>border-style: dashed;</code> (or dotted, solid, double)</li>
+                            <li>Colors can be names (<code>red</code>), HEX (<code>#ff0000</code>), or RGB (<code>rgb(255,0,0)</code>).</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "CSS Page 2: The Box Model",
+                    content: `
+                        <h2>The Box Model</h2>
+                        <p>Every HTML element is a box. The box model has 4 layers (from inside out):</p>
+                        <ol>
+                            <li><strong>Content:</strong> The text or image itself.</li>
+                            <li><strong>Padding:</strong> Space inside the box, between content and border (replaces HTML cellpadding).</li>
+                            <li><strong>Border:</strong> The edge of the box.</li>
+                            <li><strong>Margin:</strong> Space outside the box, pushing other elements away (replaces HTML cellspacing).</li>
+                        </ol>
+                        <div class="code-block">
+.box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid blue;
+    margin: 15px;
+}</div>
+                    `
+                },
+                {
+                    title: "CSS Page 3: Flexbox & Grid (Layouts)",
+                    content: `
+                        <h2>Modern Layouts</h2>
+                        <p>Forget using <code>&lt;center&gt;</code> or tables for layout. We use Flexbox and Grid!</p>
+                        <h3>Flexbox (1-Dimensional)</h3>
+                        <p>Great for aligning items in a row or column.</p>
+                        <div class="code-block">
+.container {
+    display: flex;
+    justify-content: center; /* Horizontally center */
+    align-items: center; /* Vertically center */
+}</div>
+                        <h3>Grid (2-Dimensional)</h3>
+                        <p>Great for complex page layouts (rows AND columns).</p>
+                        <div class="code-block">
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3 equal columns */
+    gap: 10px;
+}</div>
+                    `
+                }
+            ],
+            js: [
+                {
+                    title: "JS Page 1: Variables & Logic",
+                    content: `
+                        <h2>JavaScript: The Brains</h2>
+                        <p>JS makes web pages interactive.</p>
+                        <h2>Variables</h2>
+                        <p>Store data for later use.</p>
+                        <ul>
+                            <li><code>let</code>: Can be changed later. (e.g., <code>let score = 10;</code>)</li>
+                            <li><code>const</code>: Cannot be changed. (e.g., <code>const pi = 3.14;</code>)</li>
+                        </ul>
+                        <h2>If/Else Logic</h2>
+                        <div class="code-block">
+let age = 18;
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}</div>
+                    `
+                },
+                {
+                    title: "JS Page 2: Arrays & Loops",
+                    content: `
+                        <h2>Arrays (Lists)</h2>
+                        <p>Store multiple values in one variable.</p>
+                        <div class="code-block">
+let fruits = ["Apple", "Banana", "Cherry"];
+console.log(fruits[0]); // Outputs "Apple"</div>
+                        <h2>Loops</h2>
+                        <p>Repeat code.</p>
+                        <div class="code-block">
+for (let i = 0; i < 3; i++) {
+    console.log("Count: " + i); 
+}
+// Outputs 0, then 1, then 2</div>
+                    `
+                },
+                {
+                    title: "JS Page 3: DOM & Events",
+                    content: `
+                        <h2>The DOM (Document Object Model)</h2>
+                        <p>JS can read and change the HTML page.</p>
+                        <div class="code-block">
+// Find an element with id="title"
+let myTitle = document.getElementById("title");
+
+// Change its HTML text
+myTitle.innerHTML = "New Title!";</div>
+                        
+                        <h2>Events</h2>
+                        <p>Running code when the user does something (like clicking a button).</p>
+                        <div class="code-block">
+let btn = document.querySelector("button");
+
+btn.addEventListener("click", function() {
+    alert("Button was clicked!");
+});</div>
+                    `
+                }
+            ]
+        };
+
+        // ==========================================
+        // DATA: AI QUIZ
+        // ==========================================
+        const quizQuestions = [
+            { q: "Which HTML tag is used for the largest heading?", options: ["<h6>", "<head>", "<h1>", "<header>"], answer: 2 },
+            { q: "Which tag is used to create a numbered list?", options: ["<ul>", "<nl>", "<ol>", "<li>"], answer: 2 },
+            { q: "Which of these is a semantic element?", options: ["<div>", "<span>", "<center>", "<footer>"], answer: 3 },
+            { q: "How do you make an image open in a new tab when wrapped in a link?", options: ["target='_blank'", "target='new'", "open='tab'", "href='_blank'"], answer: 0 },
+            { q: "Which CSS property changes the text color?", options: ["text-color", "color", "font-color", "background"], answer: 1 },
+            { q: "What does DOM stand for in JavaScript?", options: ["Data Object Mode", "Document Object Model", "Display Order Module", "Desktop Oriented Markup"], answer: 1 }
+        ];
+
+        // ==========================================
+        // DATA: CODE CHALLENGES (You give prompt, user codes)
+        // ==========================================
+        const challenges = [
+            {
+                prompt: "Create an HTML paragraph tag with the text 'Learning is fun'.",
+                validate: (div) => {
+                    const p = div.querySelector('p');
+                    return p && p.textContent.trim().toLowerCase() === 'learning is fun';
+                },
+                expected: "<p>Learning is fun</p>",
+                explanation: "The <p> tag creates a paragraph. Text goes between the opening <p> and closing </p>."
+            },
+            {
+                prompt: "Create a button that says 'Click Me' and make it disabled.",
+                validate: (div) => {
+                    const btn = div.querySelector('button');
+                    return btn && btn.textContent.trim().toLowerCase() === 'click me' && btn.disabled === true;
+                },
+                expected: "<button disabled>Click Me</button>",
+                explanation: "We use the <button> tag. Adding the boolean attribute 'disabled' prevents the user from clicking it."
+            },
+            {
+                prompt: "Create an image tag with a source of 'cat.jpg' and an alternative text of 'A cute cat'.",
+                validate: (div) => {
+                    const img = div.querySelector('img');
+                    return img && img.getAttribute('src') === 'cat.jpg' && img.getAttribute('alt').toLowerCase() === 'a cute cat';
+                },
+                expected: '<img src="cat.jpg" alt="A cute cat">',
+                explanation: "The <img> tag is self-closing. It requires 'src' to find the image, and 'alt' to display text if the image fails or for screen readers."
+            },
+            {
+                prompt: "Create an unordered list containing two list items: 'HTML' and 'CSS'.",
+                validate: (div) => {
+                    const ul = div.querySelector('ul');
+                    if (!ul) return false;
+                    const lis = ul.querySelectorAll('li');
+                    if (lis.length < 2) return false;
+                    return lis[0].textContent.includes('HTML') && lis[1].textContent.includes('CSS');
+                },
+                expected: "<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
+                explanation: "<ul> defines an Unordered List. Inside it, <li> tags define each List Item."
+            }
+        ];
+
+        // ==========================================
+        // STATE & ROUTING
+        // ==========================================
+        let currentSubject = 'html';
+        let currentPage = 0;
+        let currentQuiz = 0;
+        let currentChallenge = 0;
+
+        function navigate(route) {
+            const main = document.getElementById('main-content');
+            main.className = 'flex-grow w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 fade-in'; // trigger animation
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            if (route === 'home') renderHome();
+            else if (route === 'learn') renderLearn(currentSubject, 0);
+            else if (route === 'quiz') renderQuiz();
+            else if (route === 'challenge') renderChallenge();
+        }
+
+        // ==========================================
+        // RENDER: HOME
+        // ==========================================
+        function renderHome() {
+            document.getElementById('main-content').innerHTML = `
+                <div class="flex flex-col items-center justify-center text-center mt-10">
+                    <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-blue-500/50">
+                        <i class="fa-solid fa-code text-4xl text-white"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-white">Welcome to WebDev AI</h1>
+                    <p class="text-xl text-slate-400 max-w-2xl mb-8">Your complete interactive academy. Learn HTML, CSS, and JS from scratch, test your knowledge with AI quizzes, and practice with real code challenges.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+                        <div onclick="navigate('learn')" class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 cursor-pointer transition transform hover:-translate-y-1">
+                            <i class="fa-solid fa-book-open text-blue-400 text-3xl mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Learn Modules</h3>
+                            <p class="text-slate-400 text-sm">Read through detailed notes covering HTML, CSS, and JavaScript.</p>
+                        </div>
+                        <div onclick="navigate('quiz')" class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-purple-500 cursor-pointer transition transform hover:-translate-y-1">
+                            <i class="fa-solid fa-robot text-purple-400 text-3xl mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">AI Quiz</h3>
+                            <p class="text-slate-400 text-sm">Test your theoretical knowledge with multiple-choice questions.</p>
+                        </div>
+                        <div onclick="navigate('challenge')" class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-green-500 cursor-pointer transition transform hover:-translate-y-1">
+                            <i class="fa-solid fa-keyboard text-green-400 text-3xl mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Code Challenges</h3>
+                            <p class="text-slate-400 text-sm">I give you the prompt, you write the code. Get instant feedback and fixes.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // RENDER: LEARN (HTML, CSS, JS)
+        // ==========================================
+        function renderLearn(subject, pageIndex) {
+            currentSubject = subject;
+            currentPage = pageIndex;
+            
+            const activeClass = "bg-blue-600 text-white shadow-md border-transparent";
+            const inactiveClass = "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700";
+
+            let html = `
+                <div class="flex flex-col md:flex-row gap-6">
+                    <!-- Sidebar Tabs -->
+                    <div class="w-full md:w-64 flex flex-col gap-2 shrink-0">
+                        <h3 class="font-bold text-slate-400 uppercase tracking-wider text-sm mb-2 px-2">Subjects</h3>
+                        <button onclick="renderLearn('html', 0)" class="text-left px-4 py-3 rounded-lg border font-medium transition ${subject === 'html' ? activeClass : inactiveClass}">
+                            <i class="fa-brands fa-html5 w-6 text-orange-400"></i> HTML5 (3 Pages)
+                        </button>
+                        <button onclick="renderLearn('css', 0)" class="text-left px-4 py-3 rounded-lg border font-medium transition ${subject === 'css' ? activeClass : inactiveClass}">
+                            <i class="fa-brands fa-css3-alt w-6 text-blue-400"></i> CSS3 (3 Pages)
+                        </button>
+                        <button onclick="renderLearn('js', 0)" class="text-left px-4 py-3 rounded-lg border font-medium transition ${subject === 'js' ? activeClass : inactiveClass}">
+                            <i class="fa-brands fa-js w-6 text-yellow-400"></i> JavaScript (3 Pages)
+                        </button>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="flex-grow bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl relative pb-20">
+                        <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                            <h1 class="text-2xl font-bold text-white">${lessons[subject][pageIndex].title}</h1>
+                            <span class="bg-slate-900 text-slate-400 px-3 py-1 rounded-full text-sm border border-slate-700">Page ${pageIndex + 1} of 3</span>
+                        </div>
+                        
+                        <div class="lesson-content fade-in text-lg">
+                            ${lessons[subject][pageIndex].content}
+                        </div>
+
+                        <!-- Pagination Bottom -->
+                        <div class="absolute bottom-6 left-6 right-6 flex justify-between pt-4 border-t border-slate-700 bg-slate-800">
+                            <button onclick="renderLearn('${subject}', ${Math.max(0, pageIndex - 1)})" class="${pageIndex === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-slate-700 hover:text-white'} flex items-center gap-2 px-4 py-2 rounded border border-slate-600 text-slate-300 transition" ${pageIndex === 0 ? 'disabled' : ''}>
+                                <i class="fa-solid fa-arrow-left"></i> Previous
+                            </button>
+                            <button onclick="renderLearn('${subject}', ${Math.min(2, pageIndex + 1)})" class="${pageIndex === 2 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600 hover:border-blue-600 text-white bg-blue-700'} flex items-center gap-2 px-4 py-2 rounded border border-slate-600 transition" ${pageIndex === 2 ? 'disabled' : ''}>
+                                Next <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = html;
+        }
+
+        // ==========================================
+        // RENDER: AI QUIZ
+        // ==========================================
+        function renderQuiz() {
+            const q = quizQuestions[currentQuiz];
+            let html = `
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-8">
+                        <h1 class="text-3xl font-bold text-white mb-2"><i class="fa-solid fa-robot text-purple-400 mr-2"></i> AI Knowledge Check</h1>
+                        <p class="text-slate-400">Question ${currentQuiz + 1} of ${quizQuestions.length}</p>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-xl p-8 shadow-xl">
+                        <h2 class="text-2xl font-medium text-white mb-6">${q.q.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</h2>
+                        
+                        <div class="space-y-3" id="quiz-options">
+                            ${q.options.map((opt, i) => `
+                                <button onclick="checkQuiz(${i})" class="w-full text-left p-4 rounded-lg border border-slate-600 bg-slate-900 hover:bg-slate-700 hover:border-purple-400 transition text-lg text-slate-200">
+                                    <span class="inline-block w-8 font-bold text-slate-500">${String.fromCharCode(65 + i)}.</span> 
+                                    ${opt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-lg font-medium text-center"></div>
+
+                        <div class="mt-6 flex justify-end">
+                            <button id="next-quiz-btn" onclick="nextQuiz()" class="hidden bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-medium transition">Next Question</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = html;
+        }
+
+        function checkQuiz(selectedIndex) {
+            const q = quizQuestions[currentQuiz];
+            const feedback = document.getElementById('quiz-feedback');
+            const btns = document.getElementById('quiz-options').querySelectorAll('button');
+            const nextBtn = document.getElementById('next-quiz-btn');
+
+            // Disable all buttons
+            btns.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === q.answer) {
+                // Correct
+                btns[selectedIndex].classList.replace('bg-slate-900', 'bg-green-900/50');
+                btns[selectedIndex].classList.replace('border-slate-600', 'border-green-500');
+                feedback.innerHTML = '<i class="fa-solid fa-check-circle text-green-400"></i> Correct! Excellent job.';
+                feedback.className = "mt-6 p-4 rounded-lg font-medium text-center bg-green-900/20 border border-green-800 text-green-300 block";
+            } else {
+                // Incorrect
+                btns[selectedIndex].classList.replace('bg-slate-900', 'bg-red-900/50');
+                btns[selectedIndex].classList.replace('border-slate-600', 'border-red-500');
+                // Highlight correct
+                btns[q.answer].classList.replace('bg-slate-900', 'bg-green-900/50');
+                btns[q.answer].classList.replace('border-slate-600', 'border-green-500');
+                
+                feedback.innerHTML = '<i class="fa-solid fa-times-circle text-red-400"></i> Incorrect. Review the highlighted answer.';
+                feedback.className = "mt-6 p-4 rounded-lg font-medium text-center bg-red-900/20 border border-red-800 text-red-300 block";
+            }
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuiz() {
+            currentQuiz++;
+            if (currentQuiz >= quizQuestions.length) {
+                currentQuiz = 0; // reset
+                document.getElementById('main-content').innerHTML = `
+                    <div class="text-center mt-20 fade-in">
+                        <i class="fa-solid fa-trophy text-6xl text-yellow-400 mb-6"></i>
+                        <h2 class="text-3xl font-bold text-white mb-4">Quiz Completed!</h2>
+                        <button onclick="navigate('home')" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition">Back to Home</button>
+                    </div>
+                `;
+            } else {
+                renderQuiz();
+            }
+        }
+
+        // ==========================================
+        // RENDER: CODE CHALLENGE (Interactive)
+        // ==========================================
+        function renderChallenge() {
+            const c = challenges[currentChallenge];
+            let html = `
+                <div class="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto h-[80vh]">
+                    
+                    <!-- Left: Prompt & Feedback -->
+                    <div class="w-full lg:w-1/3 flex flex-col gap-4">
+                        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-lg">
+                            <div class="flex items-center gap-2 text-green-400 font-bold mb-4 uppercase text-sm tracking-wide">
+                                <i class="fa-solid fa-bolt"></i> Challenge ${currentChallenge + 1} of ${challenges.length}
+                            </div>
+                            <h2 class="text-xl font-bold text-white mb-2">AI Instructor says:</h2>
+                            <p class="text-slate-300 bg-slate-900 p-4 rounded border border-slate-700 italic border-l-4 border-l-green-500">
+                                "${c.prompt}"
+                            </p>
+                        </div>
+                        
+                        <!-- Feedback Box -->
+                        <div id="challenge-feedback" class="hidden bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-lg flex-grow transition">
+                            <!-- Feedback injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Editor -->
+                    <div class="w-full lg:w-2/3 bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-lg flex flex-col">
+                        <div class="flex justify-between items-center mb-2 px-2">
+                            <span class="text-sm font-medium text-slate-400"><i class="fa-brands fa-html5 text-orange-500 mr-1"></i> index.html</span>
+                        </div>
+                        <textarea id="code-input" class="code-editor w-full flex-grow p-4 rounded-lg text-base resize-none" placeholder="<!-- Write your HTML code here -->" spellcheck="false"></textarea>
+                        
+                        <div class="mt-4 flex justify-end gap-3">
+                            <button id="run-btn" onclick="checkChallenge()" class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:shadow-green-500/50 transition duration-200">
+                                <i class="fa-solid fa-play mr-2"></i> Submit Code
+                            </button>
+                            <button id="next-challenge-btn" onclick="nextChallenge()" class="hidden bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-200">
+                                Next <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = html;
+        }
+
+        function checkChallenge() {
+            const userInput = document.getElementById('code-input').value;
+            const feedbackBox = document.getElementById('challenge-feedback');
+            const nextBtn = document.getElementById('next-challenge-btn');
+            const runBtn = document.getElementById('run-btn');
+            const c = challenges[currentChallenge];
+
+            // Create a virtual DOM container to test the user's HTML
+            const virtualDOM = document.createElement('div');
+            virtualDOM.innerHTML = userInput;
+
+            const isCorrect = c.validate(virtualDOM);
+
+            feedbackBox.classList.remove('hidden');
+            
+            if (isCorrect) {
+                feedbackBox.innerHTML = `
+                    <div class="text-green-400 flex items-center gap-3 text-2xl font-bold mb-4">
+                        <i class="fa-solid fa-circle-check text-3xl text-green-500"></i> Coracte!
+                    </div>
+                    <p class="text-slate-300">Perfect job. Your code works exactly as requested.</p>
+                `;
+                feedbackBox.className = "bg-green-900/20 border border-green-800 rounded-xl p-6 shadow-lg flex-grow transition fade-in";
+                
+                runBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = "Give a neher (Next) ->";
+            } else {
+                const escapedExpected = c.expected.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                feedbackBox.innerHTML = `
+                    <div class="text-red-400 flex items-center gap-3 text-xl font-bold mb-4">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl text-red-500"></i> Not quite right. Let's fix it!
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-slate-400 text-sm mb-1">Expected Code:</p>
+                        <div class="bg-black p-3 rounded text-green-400 font-mono text-sm overflow-x-auto border border-slate-700">
+                            <pre><code>${escapedExpected}</code></pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-slate-400 text-sm mb-1">Explanation:</p>
+                        <p class="text-slate-300 bg-slate-900 p-3 rounded text-sm border border-slate-700">
+                            ${c.explanation}
+                        </p>
+                    </div>
+                `;
+                feedbackBox.className = "bg-red-900/10 border border-red-900 rounded-xl p-6 shadow-lg flex-grow transition fade-in";
+                
+                runBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = "Try Next Challenge ->";
+            }
+        }
+
+        function nextChallenge() {
+            currentChallenge++;
+            if (currentChallenge >= challenges.length) {
+                currentChallenge = 0;
+                document.getElementById('main-content').innerHTML = `
+                    <div class="text-center mt-20 fade-in">
+                        <i class="fa-solid fa-medal text-6xl text-green-400 mb-6"></i>
+                        <h2 class="text-3xl font-bold text-white mb-4">All Challenges Completed!</h2>
+                        <button onclick="navigate('home')" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition">Back to Home</button>
+                    </div>
+                `;
+            } else {
+                renderChallenge();
+            }
+        }
+
+        // ==========================================
+        // INITIALIZATION & MOBILE MENU
+        // ==========================================
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Start App
+        renderHome();
+    </script>
+</body>
+</html>
